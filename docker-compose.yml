@@ -1,0 +1,28 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    container_name: spring-backend
+    volumes:
+      - ./data:/app/data          # persists H2 files to Windows host ./data
+    # uncomment to access H2 console at host:8080 (optional)
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  web:
+    build: ./frontend
+    container_name: react-web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
